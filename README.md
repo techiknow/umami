@@ -110,6 +110,54 @@ docker compose up --force-recreate -d
 
 ---
 
+## 🚀 Deployment (Dockge + Nginx Proxy Manager)
+
+This repository is configured to deploy as a Dockge stack at `/opt/stacks/umami` behind Nginx Proxy Manager (`proxy_net`), connecting to the shared PostgreSQL instance (`postgres` container) over `services_net`.
+
+### 1. Create External Networks (One-Time Host Setup)
+
+```bash
+docker network create proxy_net
+docker network create services_net
+```
+
+### 2. Configure Environment
+
+In `/opt/stacks/umami`:
+
+```bash
+cp .env.example .env
+chmod 600 .env
+```
+
+Set the required values in `.env`:
+- `DATABASE_URL`: connection string for the dedicated `umami` database and least-privilege user on the shared `postgres` container (`postgresql://umami:<password>@postgres:5432/umami`).
+- `APP_SECRET`: generate with `openssl rand -hex 32`.
+- `TWO_FACTOR_ENCRYPTION_KEY`: generate with `openssl rand -hex 32`.
+
+### 3. Build & Start
+
+```bash
+GIT_HASH=$(git rev-parse --short HEAD) docker compose up -d --build
+```
+
+### 4. Nginx Proxy Manager (NPM) Proxy Host
+
+Create a Proxy Host in NPM:
+- **Domain Names**: `analytics.techiknow.com`
+- **Scheme**: `http`
+- **Forward Hostname / IP**: `umami`
+- **Forward Port**: `3000`
+- **SSL**: Request/attach Let's Encrypt certificate, enable **Force SSL**, **HTTP/2 Support**, and **HSTS Enabled**.
+
+### 5. Uptime Kuma Monitoring
+
+Add an HTTP(s) monitor pointing to:
+- **URL**: `https://analytics.techiknow.com/api/heartbeat`
+- **Expected Status**: `200`
+
+---
+
 ## 🛟 Support
 
 <p align="center">

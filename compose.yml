@@ -1,0 +1,30 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        GIT_HASH: ${GIT_HASH:-}
+    container_name: umami
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      NODE_ENV: production
+      PORT: ${PORT:-3000}
+      HOST: ${HOST:-0.0.0.0}
+      HOSTNAME: ${HOSTNAME:-0.0.0.0}
+      ORIGIN: ${ORIGIN:-https://analytics.techiknow.com}
+      DATABASE_URL: ${DATABASE_URL:-}
+      APP_SECRET: ${APP_SECRET:-}
+      TWO_FACTOR_ENCRYPTION_KEY: ${TWO_FACTOR_ENCRYPTION_KEY:-}
+    networks:
+      - proxy_net
+      - services_net
+
+networks:
+  proxy_net:
+    external: true
+  services_net:
+    external: true

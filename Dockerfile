@@ -19,7 +19,8 @@ RUN npm install -g pnpm@${PNPM_VERSION}
 
 RUN printf 'strictDepBuilds: false\n' >> pnpm-workspace.yaml
 
-RUN pnpm install --frozen-lockfile
+RUN --mount=type=cache,id=pnpm-store,target=/root/.local/share/pnpm/store \
+    pnpm install --frozen-lockfile
 
 # Rebuild the source code only when needed
 FROM node:${NODE_IMAGE_VERSION} AS builder
@@ -34,15 +35,17 @@ COPY . .
 COPY docker/proxy.ts ./src
 
 ARG BASE_PATH
+ARG SKIP_BUILD_GEO=1
 
 ENV BASE_PATH=$BASE_PATH
-ENV NEXT_TELEMETRY_DISABLED=1
-ENV DATABASE_URL="postgresql://user:pass@localhost:5432/dummy"
-
-ARG SKIP_BUILD_GEO
 ENV SKIP_BUILD_GEO=$SKIP_BUILD_GEO
+ENV DISABLE_TELEMETRY=1
+ENV NEXT_TELEMETRY_DISABLED=1
 
-RUN pnpm build:docker
+ARG GIT_HASH
+ENV GIT_HASH=${GIT_HASH}
+
+RUN DATABASE_URL="postgresql://user:pass@localhost:5432/dummy" pnpm build:docker
 
 # Production image, copy all the files and run next
 FROM node:${NODE_IMAGE_VERSION} AS runner
@@ -54,15 +57,20 @@ ARG PRISMA_VERSION
 
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
+ENV DISABLE_TELEMETRY=1
+ENV DISABLE_UPDATES=1
+ENV PRIVATE_MODE=1
 ENV NODE_OPTIONS=$NODE_OPTIONS
 
-RUN addgroup --system --gid 1001 nodejs
-RUN adduser --system --uid 1001 nextjs
 # Bootstrap pnpm with the bundled npm, then remove npm in the same layer so the
 # vulnerable packages vendored inside the npm CLI are not shipped in the final
 # image. pnpm is the only package manager needed at build and runtime.
 RUN set -x \
-    && apk add --no-cache curl libc6-compat \
+    && addgroup --system --gid 1001 nodejs \
+    && adduser --system --uid 1001 nextjs \
+    && apk add --no-cache dumb-init curl libc6-compat \
+    && mkdir -p /app/.next/cache \
+    && chown -R nextjs:nodejs /app/.next/cache \
     && npm install -g pnpm@${PNPM_VERSION} \
     && rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
 
@@ -102,7 +110,12 @@ USER nextjs
 
 EXPOSE 3000
 
+ENV HOST=0.0.0.0
 ENV HOSTNAME=0.0.0.0
 ENV PORT=3000
 
+HEALTHCHECK --interval=10s --timeout=5s --start-period=20s --retries=5 \
+    CMD ["curl", "-fsS", "http://127.0.0.1:3000/api/heartbeat"]
+
+ENTRYPOINT ["dumb-init", "--"]
 CMD ["sh", "scripts/start-docker.sh"]

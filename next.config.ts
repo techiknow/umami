@@ -1,3 +1,4 @@
+import { execSync } from 'node:child_process';
 import 'dotenv/config';
 import createNextIntlPlugin from 'next-intl/plugin';
 import pkg from './package.json' with { type: 'json' };
@@ -24,6 +25,26 @@ const trackerScriptName = process.env.TRACKER_SCRIPT_NAME || '';
 const trackerScriptURL = process.env.TRACKER_SCRIPT_URL || '';
 const selfTrack = process.env.UMAMI_SELF_TRACK || '';
 const selfRecord = process.env.UMAMI_SELF_RECORD || '';
+
+function getBuildVersion() {
+  const date = new Date().toISOString().slice(0, 10).replace(/-/g, '');
+  let gitHash = (process.env.GIT_HASH || '').trim();
+  if (gitHash.length === 40) {
+    gitHash = gitHash.slice(0, 7);
+  }
+  if (!gitHash) {
+    try {
+      gitHash = execSync('git rev-parse --short HEAD', { stdio: ['ignore', 'pipe', 'ignore'] })
+        .toString()
+        .trim();
+    } catch {
+      gitHash = 'local';
+    }
+  }
+  return `v${date}.${gitHash || 'local'}`;
+}
+
+const buildVersion = getBuildVersion();
 
 function isRelativeUrl(url: string) {
   return Boolean(url && !/^https?:\/\//i.test(url));
@@ -201,7 +222,7 @@ if (trackerScriptName) {
 if (isProd && cloudMode) {
   rewrites.push({
     source: '/script.js',
-    destination: 'https://cloud.umami.is/script.js',
+    destination: 'https://cloud.techiknow.com/script.js',
   });
 }
 
@@ -217,6 +238,7 @@ export default withNextIntl({
     cloudMode,
     cloudUrl,
     currentVersion: pkg.version,
+    NEXT_PUBLIC_APP_VERSION: buildVersion,
     defaultCurrency,
     defaultLocale,
     selfTrack,

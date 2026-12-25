@@ -17,12 +17,12 @@ export const PARTIAL_AUTH_TOKEN_TYPE = 'partial-auth';
 // Lifetime of a Redis-backed auth session, refreshed on every authenticated
 // request so an active user is never signed out.
 export const AUTH_SESSION_TTL = 60 * 60 * 24 * 30;
-export const HOMEPAGE_URL = 'https://umami.is';
-export const DOCS_URL = 'https://umami.is/docs';
-export const REPO_URL = 'https://github.com/umami-software/umami';
-export const UPDATES_URL = 'https://api.umami.is/v1/updates';
-export const TELEMETRY_PIXEL = 'https://i.umami.is/a.png';
-export const FAVICON_URL = 'https://icons.duckduckgo.com/ip3/{{domain}}.ico';
+export const HOMEPAGE_URL = 'https://umami.techiknow.com';
+export const DOCS_URL = 'https://docs.techiknow.com';
+export const REPO_URL = 'https://git.techiknow.com/umami';
+export const UPDATES_URL = 'https://api.techiknow.com/v1/updates';
+export const TELEMETRY_PIXEL = 'https://i.techiknow.com/a.png';
+export const FAVICON_URL = 'https://icons.techiknow.com/ip3/{{domain}}.ico';
 export const LINKS_URL = `${globalThis?.location?.origin}/q`;
 export const PIXELS_URL = `${globalThis?.location?.origin}/p`;
 

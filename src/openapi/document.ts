@@ -113,7 +113,7 @@ export async function buildOpenApiDocument(
       },
       externalDocs: {
         description: 'Umami API documentation',
-        url: 'https://docs.umami.is/docs/api',
+        url: 'https://docs.techiknow.com/docs/api',
       },
       tags: getDocumentTags(paths),
       paths,

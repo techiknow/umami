@@ -2,7 +2,7 @@ import { UmamiApiError, type UmamiApiErrorBody } from './errors';
 import type { HttpMethod, OperationDefinition } from './generated/operations';
 import type { FetchLike, RequestOptions, UmamiClientOptions } from './types';
 
-export const DEFAULT_BASE_URL = 'https://api.umami.is/v1';
+export const DEFAULT_BASE_URL = 'https://api.techiknow.com/v1';
 export const API_KEY_HEADER = 'x-umami-api-key';
 
 type QueryValue = string | number | boolean | Date | null | undefined | QueryValue[];
