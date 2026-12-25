@@ -7,6 +7,7 @@ import {
   Heading,
   Icon,
   PasswordField,
+  Text,
   TextField,
 } from '@umami/react-zen';
 import { useRouter } from 'next/navigation';
@@ -76,6 +77,11 @@ export function LoginForm() {
           </FormSubmitButton>
         </FormButtons>
       </Form>
+      {process.env.NEXT_PUBLIC_APP_VERSION && (
+        <Text size="xs" color="muted">
+          {process.env.NEXT_PUBLIC_APP_VERSION}
+        </Text>
+      )}
     </Column>
   );
 }

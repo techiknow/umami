@@ -162,6 +162,13 @@ export function SideNav(props: any) {
       >
         <UserButton showText={!isCollapsed} />
       </Row>
+      {!isCollapsed && process.env.NEXT_PUBLIC_APP_VERSION && (
+        <Row paddingX="3" paddingTop="1" style={{ flexShrink: 0 }}>
+          <Text size="xs" color="muted">
+            {process.env.NEXT_PUBLIC_APP_VERSION}
+          </Text>
+        </Row>
+      )}
     </Column>
   );
 }

@@ -7,6 +7,10 @@ services:
         GIT_HASH: ${GIT_HASH:-}
     container_name: umami
     restart: unless-stopped
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
     env_file:
       - path: .env
         required: false
