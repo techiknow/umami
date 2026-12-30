@@ -10,7 +10,7 @@ const TEXT_SIZE = { sm: 'sm', md: 'base', lg: 'lg' } as const;
 export function ShareBranding({ size = 'md' }: { size?: 'sm' | 'md' | 'lg' }) {
   const share = useShare();
   const logoDomain = share?.whiteLabel?.domainName || HOMEPAGE_URL;
-  const logoName = share?.whiteLabel?.displayName || 'umami';
+  const logoName = share?.whiteLabel?.displayName || 'Analytics';
   const logoImage = share?.whiteLabel?.logoUrl;
   const height = LOGO_SIZE[size];
 

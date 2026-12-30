@@ -99,7 +99,7 @@ export const languages = {
   'ta-IN': { label: 'தமிழ்', dateLocale: ta },
   'th-TH': { label: 'ภาษาไทย', dateLocale: th },
   'tr-TR': { label: 'Türkçe', dateLocale: tr },
-  'uk-UA': { label: 'українська', dateLocale: uk },
+  'uk-UA': { label: 'Українська', dateLocale: uk },
   'ur-PK': { label: 'Urdu (Pakistan)', dateLocale: uk, dir: 'rtl' },
   'uz-UZ': { label: 'O‘zbekcha', dateLocale: uz },
   'vi-VN': { label: 'Tiếng Việt', dateLocale: vi },
@@ -133,17 +133,17 @@ function getHour12Locale(locale: Locale): Locale {
         time: ({ width }) => {
           const patterns: Record<string, string> = hour12
             ? {
-                short: 'h:mm a',
-                medium: 'h:mm:ss a',
-                long: 'h:mm:ss a zzz',
-                full: 'h:mm:ss a zzzz',
-              }
+              short: 'h:mm a',
+              medium: 'h:mm:ss a',
+              long: 'h:mm:ss a zzz',
+              full: 'h:mm:ss a zzzz',
+            }
             : {
-                short: 'HH:mm',
-                medium: 'HH:mm:ss',
-                long: 'HH:mm:ss zzz',
-                full: 'HH:mm:ss zzzz',
-              };
+              short: 'HH:mm',
+              medium: 'HH:mm:ss',
+              long: 'HH:mm:ss zzz',
+              full: 'HH:mm:ss zzzz',
+            };
           return patterns[width] ?? locale.formatLong.time({ width });
         },
       },
