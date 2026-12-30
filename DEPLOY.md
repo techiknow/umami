@@ -52,5 +52,5 @@ docker compose ps # confirm container "umami" is healthy
 | Setting | Value |
 | --- | --- |
 | Domain | `analytics.techiknow.com` |
-| Forward Target | `http://umami:3000` |
+| Forward Target | `http://umami:3000` (or `http://umami:<PORT>` if `PORT` is overridden in `.env`) |
 | TLS | SSL + Force SSL + HTTP/2 + HSTS |

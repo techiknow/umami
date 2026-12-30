@@ -108,14 +108,14 @@ COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
 
 USER nextjs
 
-EXPOSE 3000
-
 ENV HOST=0.0.0.0
 ENV HOSTNAME=0.0.0.0
 ENV PORT=3000
 
+EXPOSE ${PORT}
+
 HEALTHCHECK --interval=10s --timeout=5s --start-period=20s --retries=5 \
-    CMD ["curl", "-fsS", "http://127.0.0.1:3000/api/heartbeat"]
+    CMD curl -fsS "http://127.0.0.1:${PORT:-3000}/api/heartbeat"
 
 ENTRYPOINT ["dumb-init", "--"]
 CMD ["sh", "scripts/start-docker.sh"]
