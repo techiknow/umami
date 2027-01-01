@@ -5,6 +5,8 @@ services:
       dockerfile: Dockerfile
       args:
         GIT_HASH: ${GIT_HASH:-}
+        GEO_DATABASE_URL: ${GEO_DATABASE_URL:-}
+        MAXMIND_LICENSE_KEY: ${MAXMIND_LICENSE_KEY:-}
     container_name: umami
     restart: unless-stopped
     cap_drop:
@@ -23,6 +25,9 @@ services:
       DATABASE_URL: ${DATABASE_URL:-}
       APP_SECRET: ${APP_SECRET:-}
       TWO_FACTOR_ENCRYPTION_KEY: ${TWO_FACTOR_ENCRYPTION_KEY:-}
+      GEOLITE_DB_PATH: ${GEOLITE_DB_PATH:-}
+    volumes:
+      - ./data:/app/data
     networks:
       - proxy_net
       - services_net

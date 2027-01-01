@@ -14,6 +14,10 @@ export PATH="$PWD/node_modules/.bin:$PATH"
 node scripts/check-db.js
 node scripts/update-tracker.js
 
+if [ -z "${GEOLITE_DB_PATH:-}" ] && [ -s /app/data/geo/GeoLite2-City.mmdb ]; then
+  export GEOLITE_DB_PATH=/app/data/geo/GeoLite2-City.mmdb
+fi
+
 # Next's standalone server binds to $HOSTNAME. Some runtimes (e.g. Podman pods)
 # overwrite it with the container hostname, which binds only to the pod IP and
 # breaks localhost healthchecks, so force all interfaces here.

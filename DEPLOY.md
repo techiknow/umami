@@ -42,6 +42,8 @@ Set `DATABASE_URL`, `APP_SECRET`, and `TWO_FACTOR_ENCRYPTION_KEY` in `.env`.
 
 ## 4. Build, Start & Verify
 
+`docker compose up -d --build` downloads the latest `GeoLite2-City.mmdb` into `/app/geo` inside the image and mounts `./data` at `/app/data`. To override the bundled database without rebuilding, place a custom file at `./data/geo/GeoLite2-City.mmdb`.
+
 ```zsh
 GIT_HASH=$(git rev-parse --short HEAD) docker compose up -d --build
 docker compose ps # confirm container "umami" is healthy

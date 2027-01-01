@@ -4,6 +4,7 @@ out
 build
 coverage
 geo
+data
 compose.yml
 compose.yaml
 docker-compose.yml

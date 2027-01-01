@@ -23,6 +23,7 @@ next-env.d.ts
 /public/recorder.js
 /public/openapi.json
 /geo
+/data
 /dist
 /packages/*/dist
 /generated
